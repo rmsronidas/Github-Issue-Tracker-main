@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Issues Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+
+
+
+  <!-- Login Page -->
+  <section
+    id="lginpage"
+    class="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-blue-50 via-white to-purple-50"
+  >
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-slate-200">
+      <div class="text-center mb-8">
+        <div class="w-16 h-16 mx-auto rounded-2xl  text-white flex items-center justify-center text-3xl shadow-md">
+          <img src="./assets/github-logo.png" alt="">
+        </div>
+        <h1 class="text-3xl font-bold mt-4">GitHub Issues Tracker</h1>
+        <p class="text-slate-500 mt-2">
+         Sign in to manage your issues
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label for="username" class="block text-sm font-semibold mb-2">Username</label>
+          <input
+            id="username"
+            type="text"
+            placeholder="Enter username"
+            class="w-full px-4 py-3 border border-slate-300 rounded-xl outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500"
+          />
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-semibold mb-2">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter password"
+            class="w-full px-4 py-3 border border-slate-300 rounded-xl outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500"
+          />
+        </div>
+
+        <button
+          id="loginBtn"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition"
+        >
+          Sign In
+        </button>
+      </div>
+      <div class="mt-6  text-center  p-4 text-sm">
+        <p class="font-semibold mb-6">--------------    OR  --------------</p>
+
+        <p class="font-semibold mb-6">Demo Credentials</p>
+        <p>Username: <span class="font-bold text-slate-800">admin</span></p>
+        <p>Password: <span class="font-bold text-slate-800">admin123</span></p>
+      </div>
+
+      <div id="loginmsg" class="mt-4"></div>
+    </div>
+  </section>
+
+  <!-- Main Page -->
+  <section id="mainPage" class="hidden min-h-screen">
+    <!-- Navbar -->
+<nav class="bg-white border-b border-slate-200">
+<div class="w-full px-20 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ">
+    
+    <!-- Left -->
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 flex items-center justify-center">
+        <img src="./assets/github-logo.png" alt="GitHub Logo" class="w-9 h-9 object-contain">
+      </div>
+      <h1 class="text-[20px] md:text-[22px] font-bold text-slate-800">
+        GitHub Issues Tracker
+      </h1>
+    </div>
+
+    <!-- Right -->
+    <div class="flex items-center gap-4">
+      
+      <!-- Search box with icon -->
+      <div class="relative">
+        <span class="absolute inset-y-0 left-3 flex items-center text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </span>
+
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search issues..."
+          class="w-[280px] md:w-[320px] pl-10 pr-4 py-3 border border-slate-300 rounded-md text-sm outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-500"
+        />
+      </div>
+
+      <!-- New Issue button -->
+      <button
+        id="searchBtn"
+        class="bg-[#4A00FF] hover:bg-purple-700 text-white font-semibold px-6 py-3 rounded-md transition"
+      >
+        + New Issue
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+      <!-- Tabs Section -->
+      <section class="bg-white rounded-2xl shadow-sm border p-5">
+        <div class="flex flex-wrap gap-3 mb-2 ">
+
+          <button
+            data-tab="all"  
+            class="tab-btn active-tab px-5 py-2.5 font-semibold border border-slate-300 bg-[#ffffff] text-black hover:bg-[#4A00FF] "
+          >
+            All
+          </button>
+          <button
+            data-tab="open"
+            class="tab-btn px-5 py-2.5 font-semibold border border-slate-300 bg-[#ffffff] text-black hover:bg-[#4A00FF]"
+          >
+            Open
+          </button>
+          <button
+            data-tab="closed"
+            class="tab-btn px-5 py-2.5 font-semibold border border-slate-300 bg-[#ffffff] text-black hover:bg-[#4A00FF]"
+          >
+            Closed
+          </button>
+        </div>
+
+    
+      </section>
+<!-- Total -->
+ 
+    <section class="bg-white rounded-2xl shadow-sm border p-5 mt-2">
+   <div class=" border-t border-slate-200 pt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-[#ECE4FF] text-blue-700 flex items-center justify-center text-2xl">
+              <img src="./assets/Aperture.png" alt="">
+            </div>
+            <div>
+              <h2 class="font-bold text-lg">
+                <span id="issuecnt">0</span> issues
+              </h2>
+              <p id="issueSummary" class="text-sm text-slate-500"></p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <div class="flex items-center gap-2 px-4 py-2 rounded-full   font-semibold text-sm">
+              <span class="w-3 h-3 rounded-full bg-green-500"></span>
+              Open
+            </div>
+
+            <div class="flex items-center gap-2 px-4 py-2 rounded-full  font-semibold text-sm">
+              <span class="w-3 h-3 rounded-full bg-purple-500"></span>
+              Closed
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+
+      <div id="feedbackBox" class="mt-4"></div>
+
+      <!-- Issues Container -->
+      <section id="issuesContainer" class="mt-1"></section>
+    </main>
+  </section>
+
+  <!-- Modal overlay when click on card -->
+<div id="modalOverlay"
+  class=" fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+
+  <div class="bg-white w-full max-w-4xl rounded-sm shadow-2xl">
+    <!-- Content -->
+    <div id="modalContent" class="p-2 space-y-12"></div>
+  </div>
+</div>
+
+
+  <script src="index.js"></script>
+</body>
+</html>
